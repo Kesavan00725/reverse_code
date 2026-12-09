@@ -501,6 +501,7 @@ function initProfessorsCarousel(prefersReducedMotion) {
   const prevBtn = document.getElementById('prof-prev-btn');
   const nextBtn = document.getElementById('prof-next-btn');
   const dotsWrap = document.getElementById('prof-dots');
+  const counterEl = document.getElementById('prof-counter');
 
   if (!carousel || !track || !prevBtn || !nextBtn || !dotsWrap) return;
 
@@ -521,6 +522,11 @@ function initProfessorsCarousel(prefersReducedMotion) {
       dot.classList.toggle('is-active', active);
       dot.setAttribute('aria-selected', String(active));
     });
+
+    if (counterEl) {
+      const pad = (n) => String(n).padStart(2, '0');
+      counterEl.textContent = `${pad(current + 1)} / ${pad(slides.length)}`;
+    }
   }
 
   function stopAutoPlay() {
