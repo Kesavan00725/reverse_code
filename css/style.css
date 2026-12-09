@@ -1801,6 +1801,172 @@ button {
 }
 
 /* ==========================================================================
+   PROFESSORS CAROUSEL (FACULTY MENTORS)
+   ========================================================================== */
+.prof-carousel {
+  max-width: 780px;
+  margin: 0 auto;
+  outline: none;
+}
+
+.prof-viewport {
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+}
+
+.prof-track {
+  display: flex;
+  transition: transform 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.prof-slide {
+  flex: 0 0 100%;
+  min-width: 0;
+  padding: 4px;
+}
+
+.prof-card {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  padding: 36px 34px;
+  border-top: 3px solid var(--blue-primary);
+}
+
+.prof-avatar {
+  width: 96px;
+  height: 96px;
+  border-radius: 22px;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-mono);
+  font-size: 1.65rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  flex-shrink: 0;
+}
+
+.prof-avatar-primary {
+  background: var(--blue-soft);
+  border: 2px solid var(--blue-primary);
+  color: var(--blue-primary);
+  box-shadow: 0 10px 24px rgba(29, 78, 216, 0.14);
+}
+
+.prof-avatar-sky {
+  background: #f0f9ff;
+  border: 2px solid var(--blue-sky);
+  color: var(--blue-sky);
+  box-shadow: 0 10px 24px rgba(2, 132, 199, 0.14);
+}
+
+.prof-info {
+  min-width: 0;
+}
+
+.prof-role-badge {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--blue-primary);
+  background: var(--blue-soft);
+  border: 1px solid #bfdbfe;
+  padding: 4px 11px;
+  border-radius: 999px;
+  margin-bottom: 10px;
+}
+
+.prof-role-sky {
+  color: var(--blue-sky);
+  background: #e0f2fe;
+  border-color: #bae6fd;
+}
+
+.prof-name {
+  font-family: var(--font-cursive);
+  font-size: clamp(1.9rem, 3.2vw, 2.35rem);
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--navy);
+  margin-bottom: 8px;
+}
+
+.prof-desc {
+  font-size: 0.96rem;
+  color: var(--text-secondary);
+}
+
+.prof-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  margin-top: 22px;
+}
+
+.prof-nav-btn {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 1px solid var(--border-strong);
+  color: var(--navy);
+  display: grid;
+  place-items: center;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.prof-nav-btn:hover {
+  background: var(--blue-primary);
+  border-color: var(--blue-primary);
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.prof-nav-btn svg {
+  width: 18px;
+  height: 18px;
+}
+
+.prof-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.prof-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  border: none;
+  background: var(--border-strong);
+  transition: width 0.25s ease, background-color 0.25s ease;
+}
+
+.prof-dot.is-active {
+  width: 28px;
+  background: var(--blue-primary);
+}
+
+@media (max-width: 640px) {
+  .prof-card {
+    flex-direction: column;
+    text-align: center;
+    padding: 28px 20px;
+    gap: 18px;
+  }
+  .prof-avatar {
+    width: 80px;
+    height: 80px;
+    font-size: 1.4rem;
+  }
+}
+
+/* ==========================================================================
    ORGANIZING COMMITTEE
    ========================================================================== */
 .team-grid {

@@ -780,12 +780,108 @@
     </section>
 
     <!-- =========================================================
-         ORGANIZING COMMITTEE
+         PROFESSORS CAROUSEL (FACULTY MENTORS)
          ========================================================= -->
-    <section class="section section-alt" id="team" aria-labelledby="team-heading">
+    <section class="section section-alt" id="professors" aria-labelledby="professors-heading">
       <div class="container">
         <div class="section-header reveal">
-          <span class="section-tag">07 // ORGANIZING COMMITTEE</span>
+          <span class="section-tag">07 // FACULTY MENTORS</span>
+          <h2 id="professors-heading" class="section-title">
+            MEET THE PROFESSORS WHO MADE THIS EVENT POSSIBLE
+          </h2>
+        </div>
+
+        <div
+          class="prof-carousel reveal"
+          id="prof-carousel"
+          role="region"
+          aria-roledescription="carousel"
+          aria-label="Professors who made this event possible"
+          tabindex="0"
+        >
+          <div class="prof-viewport">
+            <div class="prof-track" id="prof-track">
+              <article class="prof-slide">
+                <div class="prof-card glass-card">
+                  <div class="prof-avatar prof-avatar-primary" aria-hidden="true">
+                    <span>DM</span>
+                  </div>
+                  <div class="prof-info">
+                    <span class="prof-role-badge">HEAD OF DEPARTMENT · CSE</span>
+                    <h3 class="prof-name">Dr. Murugeshwari</h3>
+                    <p class="prof-desc">
+                      Head of the Department of Computer Science &amp; Engineering, guiding and
+                      supporting the Reverse Coding Championship 2027.
+                    </p>
+                  </div>
+                </div>
+              </article>
+
+              <article class="prof-slide">
+                <div class="prof-card glass-card">
+                  <div class="prof-avatar prof-avatar-sky" aria-hidden="true">
+                    <span>AN</span>
+                  </div>
+                  <div class="prof-info">
+                    <span class="prof-role-badge prof-role-sky">EVENT IN-CHARGE</span>
+                    <h3 class="prof-name">Mr. Akhil Nair</h3>
+                    <p class="prof-desc">
+                      Event In-charge overseeing the planning, coordination, and execution of the
+                      Reverse Coding Championship 2027.
+                    </p>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <div class="prof-controls">
+            <button
+              type="button"
+              class="prof-nav-btn"
+              id="prof-prev-btn"
+              aria-label="Previous professor"
+            >
+              <i data-lucide="chevron-left" aria-hidden="true"></i>
+            </button>
+
+            <div class="prof-dots" id="prof-dots" role="tablist" aria-label="Choose professor slide">
+              <button
+                type="button"
+                class="prof-dot is-active"
+                data-slide="0"
+                aria-label="Show Dr. Murugeshwari"
+                aria-selected="true"
+              ></button>
+              <button
+                type="button"
+                class="prof-dot"
+                data-slide="1"
+                aria-label="Show Mr. Akhil Nair"
+                aria-selected="false"
+              ></button>
+            </div>
+
+            <button
+              type="button"
+              class="prof-nav-btn"
+              id="prof-next-btn"
+              aria-label="Next professor"
+            >
+              <i data-lucide="chevron-right" aria-hidden="true"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         ORGANIZING COMMITTEE
+         ========================================================= -->
+    <section class="section" id="team" aria-labelledby="team-heading">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">08 // ORGANIZING COMMITTEE</span>
           <h2 id="team-heading" class="section-title">MEET THE STUDENT ORGANIZING TEAM</h2>
         </div>
 
@@ -828,10 +924,10 @@
     <!-- =========================================================
          EVENT INFORMATION SECTION
          ========================================================= -->
-    <section class="section" id="event-info" aria-labelledby="info-heading">
+    <section class="section section-alt" id="event-info" aria-labelledby="info-heading">
       <div class="container">
         <div class="section-header reveal">
-          <span class="section-tag">08 // OFFICIAL BRIEFING</span>
+          <span class="section-tag">09 // OFFICIAL BRIEFING</span>
           <h2 id="info-heading" class="section-title">EVENT INFORMATION</h2>
         </div>
 
@@ -847,7 +943,8 @@
             </div>
             <div class="info-item">
               <dt>EVENT IN-CHARGE</dt>
-              <dd>Akhil Narayanan (Sir)</dd>
+              <dd>Mr.Akhil Nair 
+              </dd>
             </div>
             <div class="info-item">
               <dt>HEAD OF DEPARTMENT</dt>
