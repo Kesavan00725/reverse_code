@@ -874,72 +874,14 @@
   </footer>
 
   <!-- =========================================================
-       FLOATING BACKGROUND MUSIC PLAYER ("Try" — Jakey Krumm)
-       50% Volume · Loop Enabled · Auto-plays on load / first interaction
+       HIDDEN BACKGROUND AUDIO ("Try" — Jakey Krumm)
+       50% Volume · Continuous Loop · Auto-plays on enter / first gesture
        ========================================================= -->
-  <aside class="music-player" id="music-player" aria-label="Background music player">
-    <button
-      type="button"
-      class="music-btn music-toggle"
-      id="music-toggle-btn"
-      aria-label="Play background song Try by Jakey Krumm"
-      aria-pressed="false"
-    >
-      <svg class="icon-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-        <path d="M8 5.14v14l11-7-11-7z" />
-      </svg>
-      <svg class="icon-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-        <path d="M6 5h4v14H6zm8 0h4v14h-4z" />
-      </svg>
-    </button>
-
-    <div class="music-meta">
-      <div class="music-title-row">
-        <span class="music-eq" aria-hidden="true">
-          <span></span><span></span><span></span>
-        </span>
-        <span class="music-title">Try</span>
-        <span class="music-vol-badge">50% · LOOP</span>
-      </div>
-      <span class="music-artist" id="music-status">Jakey Krumm · Starting...</span>
-    </div>
-
-    <button
-      type="button"
-      class="music-btn music-mute"
-      id="music-mute-btn"
-      aria-label="Mute background music"
-      aria-pressed="false"
-    >
-      <svg class="icon-vol-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
-        <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
-      </svg>
-      <svg class="icon-vol-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
-        <line x1="23" y1="9" x2="17" y2="15" />
-        <line x1="17" y1="9" x2="23" y2="15" />
-      </svg>
-    </button>
-
-    <a
-      href="https://music.youtube.com/watch?v=tgt1CT4GqNw&si=DJUJV1sLr2WUrlF-&drli=1"
-      class="music-ext-link"
-      target="_blank"
-      rel="noopener noreferrer"
-      aria-label="Open Try by Jakey Krumm on YouTube Music"
-      title="Open on YouTube Music"
-    >
-      <i data-lucide="external-link" aria-hidden="true"></i>
-    </a>
-
-    <!-- Local MP3 slot (plays on both file:// and HTTP) + hidden YouTube fallback -->
+  <div class="bg-audio-host" aria-hidden="true">
     <audio id="bg-audio" autoplay loop preload="auto">
       <source src="assets/audio/try-jakey-krumm.mp3" type="audio/mpeg" />
     </audio>
-    <div class="yt-audio-host" aria-hidden="true">
-      <div id="yt-audio-player"></div>
-    </div>
-  </aside>
+    <div id="yt-audio-player"></div>
+  </div>
 </body>
 </html>

@@ -346,58 +346,30 @@ function initMouseGlow(prefersReducedMotion) {
 }
 
 /**
- * Background soundtrack controller ("Try" by Jakey Krumm).
+ * Hidden background soundtrack controller ("Try" by Jakey Krumm).
  * - Volume: 50% (0.5)
  * - Loop: enabled continuously
- * - Autoplay: attempts playback on page open; if blocked by browser policy,
- *   starts automatically on the first user interaction anywhere on the page.
+ * - UI: completely hidden
+ * - Autoplay: plays immediately on entry; if blocked by browser policy,
+ *   starts automatically on the first user gesture anywhere on the page.
  */
 function initBackgroundMusic() {
-  const widget = document.getElementById('music-player');
-  const toggleBtn = document.getElementById('music-toggle-btn');
-  const muteBtn = document.getElementById('music-mute-btn');
-  const statusEl = document.getElementById('music-status');
   const audioEl = document.getElementById('bg-audio');
-
-  if (!widget || !toggleBtn || !muteBtn || !statusEl || !audioEl) return;
+  if (!audioEl) return;
 
   let mode = 'checking'; // 'html5' | 'youtube' | 'unavailable'
   let isPlaying = false;
-  let isMuted = false;
-  let userPaused = false;
   let ytPlayer = null;
   let ytReady = false;
-  let pendingPlay = true; // Auto-start on open by default
 
   audioEl.volume = BACKGROUND_AUDIO.volume;
   audioEl.loop = true;
 
   function clearInteractionListeners() {
     document.removeEventListener('pointerdown', handleFirstInteraction);
+    document.removeEventListener('click', handleFirstInteraction);
     document.removeEventListener('keydown', handleFirstInteraction);
     document.removeEventListener('touchstart', handleFirstInteraction);
-  }
-
-  function syncUI(customStatus) {
-    widget.classList.toggle('is-playing', isPlaying);
-    widget.classList.toggle('is-muted', isMuted);
-    toggleBtn.setAttribute('aria-pressed', String(isPlaying));
-    toggleBtn.setAttribute(
-      'aria-label',
-      isPlaying
-        ? 'Pause background song Try by Jakey Krumm'
-        : 'Play background song Try by Jakey Krumm'
-    );
-    muteBtn.setAttribute('aria-pressed', String(isMuted));
-    muteBtn.setAttribute('aria-label', isMuted ? 'Unmute background music' : 'Mute background music');
-
-    if (customStatus) {
-      statusEl.textContent = customStatus;
-    } else if (isPlaying) {
-      statusEl.textContent = `${BACKGROUND_AUDIO.artist} · Playing`;
-    } else {
-      statusEl.textContent = `${BACKGROUND_AUDIO.artist} · Click anywhere to play`;
-    }
   }
 
   function loadYouTubePlayer() {
@@ -405,7 +377,6 @@ function initBackgroundMusic() {
 
     if (window.location.protocol === 'file:') {
       mode = 'unavailable';
-      syncUI(`${BACKGROUND_AUDIO.artist} · Add MP3 or run server`);
       return;
     }
 
@@ -431,36 +402,26 @@ function initBackgroundMusic() {
           onReady: (event) => {
             ytReady = true;
             event.target.setVolume(Math.round(BACKGROUND_AUDIO.volume * 100));
-            if (isMuted) event.target.mute();
-            if (!userPaused) {
-              event.target.playVideo();
-            }
+            event.target.playVideo();
           },
           onAutoplayBlocked: () => {
             isPlaying = false;
-            pendingPlay = true;
-            syncUI(`${BACKGROUND_AUDIO.artist} · Click anywhere to play`);
           },
           onStateChange: (event) => {
             if (!window.YT || !window.YT.PlayerState) return;
             if (event.data === window.YT.PlayerState.PLAYING) {
               isPlaying = true;
-              pendingPlay = false;
               clearInteractionListeners();
-              syncUI();
             } else if (event.data === window.YT.PlayerState.ENDED) {
-              // Enforce continuous looping
               event.target.seekTo(0);
               event.target.playVideo();
             } else if (event.data === window.YT.PlayerState.PAUSED) {
               isPlaying = false;
-              syncUI(userPaused ? `${BACKGROUND_AUDIO.artist} · Paused` : undefined);
             }
           },
           onError: () => {
             mode = 'unavailable';
             isPlaying = false;
-            syncUI(`${BACKGROUND_AUDIO.artist} · Open YouTube Music ↗`);
           },
         },
       });
@@ -491,49 +452,21 @@ function initBackgroundMusic() {
         playPromise
           .then(() => {
             isPlaying = true;
-            pendingPlay = false;
             clearInteractionListeners();
-            syncUI();
           })
           .catch(() => {
             isPlaying = false;
-            pendingPlay = true;
-            syncUI(`${BACKGROUND_AUDIO.artist} · Click anywhere to play`);
           });
       }
-    } else if (mode === 'youtube') {
-      if (ytReady && ytPlayer) {
-        ytPlayer.setVolume(Math.round(BACKGROUND_AUDIO.volume * 100));
-        ytPlayer.playVideo();
-      } else {
-        pendingPlay = true;
-        syncUI(`${BACKGROUND_AUDIO.artist} · Loading...`);
-      }
-    } else if (mode === 'checking') {
-      pendingPlay = true;
-      audioEl.load();
-    }
-  }
-
-  function pausePlayback() {
-    pendingPlay = false;
-    if (mode === 'html5') {
-      audioEl.pause();
-      isPlaying = false;
-      syncUI(`${BACKGROUND_AUDIO.artist} · Paused`);
     } else if (mode === 'youtube' && ytReady && ytPlayer) {
-      ytPlayer.pauseVideo();
-      isPlaying = false;
-      syncUI(`${BACKGROUND_AUDIO.artist} · Paused`);
+      ytPlayer.setVolume(Math.round(BACKGROUND_AUDIO.volume * 100));
+      ytPlayer.playVideo();
     }
   }
 
-  // Probe optional local MP3 first; attempt immediate autoplay on load
   audioEl.addEventListener('canplay', () => {
     mode = 'html5';
-    if (pendingPlay && !userPaused) {
-      startPlayback();
-    }
+    startPlayback();
   });
 
   const sourceEl = audioEl.querySelector('source');
@@ -544,36 +477,15 @@ function initBackgroundMusic() {
 
   audioEl.load();
 
-  toggleBtn.addEventListener('click', (event) => {
-    event.stopPropagation();
-    if (isPlaying) {
-      userPaused = true;
-      pausePlayback();
-    } else {
-      userPaused = false;
-      startPlayback();
-    }
-  });
-
-  muteBtn.addEventListener('click', (event) => {
-    event.stopPropagation();
-    isMuted = !isMuted;
-    audioEl.muted = isMuted;
-    if (ytReady && ytPlayer) {
-      if (isMuted) ytPlayer.mute();
-      else ytPlayer.unMute();
-    }
-    syncUI();
-  });
-
-  // Fallback for browsers that block unmuted autoplay on initial load
+  // Seamless fallback if the browser blocks unmuted autoplay on initial load
   function handleFirstInteraction() {
-    if (!isPlaying && !userPaused && mode !== 'unavailable') {
+    if (!isPlaying && mode !== 'unavailable') {
       startPlayback();
     }
   }
 
   document.addEventListener('pointerdown', handleFirstInteraction, { passive: true });
+  document.addEventListener('click', handleFirstInteraction, { passive: true });
   document.addEventListener('keydown', handleFirstInteraction, { passive: true });
   document.addEventListener('touchstart', handleFirstInteraction, { passive: true });
 }

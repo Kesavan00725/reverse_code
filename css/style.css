@@ -1920,7 +1920,7 @@ button {
   background: var(--navy);
   color: #f8fafc;
   border-top: 1px solid #1e293b;
-  padding: 60px 0 88px;
+  padding: 60px 0 28px;
 }
 
 .footer-grid {
@@ -2048,202 +2048,17 @@ button {
 }
 
 /* ==========================================================================
-   FLOATING BACKGROUND MUSIC PLAYER
+   HIDDEN BACKGROUND AUDIO HOST
    ========================================================================== */
-.music-player {
+.bg-audio-host {
   position: fixed;
-  right: 20px;
-  bottom: 20px;
-  z-index: 950;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 10px 14px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.95);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid var(--border-strong);
-  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.14);
-  max-width: calc(100vw - 28px);
-  transition: border-color var(--transition), box-shadow var(--transition), transform var(--transition);
-}
-
-.music-player:hover {
-  border-color: var(--blue-accent);
-  box-shadow: 0 14px 36px rgba(29, 78, 216, 0.18);
-}
-
-.music-btn {
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  border: none;
-  display: grid;
-  place-items: center;
-  flex-shrink: 0;
-  transition: background-color 0.2s ease, transform 0.2s ease, color 0.2s ease;
-}
-
-.music-toggle {
-  background: var(--blue-primary);
-  color: #ffffff;
-}
-
-.music-toggle:hover {
-  background: var(--blue-hover);
-  transform: scale(1.05);
-}
-
-.music-btn svg {
-  width: 16px;
-  height: 16px;
-}
-
-.music-toggle .icon-pause,
-.music-player.is-playing .music-toggle .icon-play {
-  display: none;
-}
-
-.music-player.is-playing .music-toggle .icon-pause {
-  display: block;
-}
-
-.music-mute {
-  width: 32px;
-  height: 32px;
-  background: var(--bg-surface);
-  color: var(--text-secondary);
-}
-
-.music-mute:hover {
-  background: var(--blue-soft);
-  color: var(--blue-primary);
-}
-
-.music-mute .icon-vol-off,
-.music-player.is-muted .music-mute .icon-vol-on {
-  display: none;
-}
-
-.music-player.is-muted .music-mute .icon-vol-off {
-  display: block;
-  color: var(--blue-primary);
-}
-
-.music-meta {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-  padding-right: 4px;
-}
-
-.music-title-row {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.music-title {
-  font-family: var(--font-cursive);
-  font-size: 1.2rem;
-  font-weight: 700;
-  line-height: 1.1;
-  color: var(--navy);
-}
-
-.music-vol-badge {
-  font-family: var(--font-mono);
-  font-size: 0.6rem;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  color: var(--blue-primary);
-  background: var(--blue-soft);
-  border: 1px solid #bfdbfe;
-  padding: 1px 6px;
-  border-radius: 999px;
-  white-space: nowrap;
-}
-
-.music-artist {
-  font-family: var(--font-mono);
-  font-size: 0.68rem;
-  color: var(--text-secondary);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  max-width: 185px;
-}
-
-.music-eq {
-  display: inline-flex;
-  align-items: flex-end;
-  gap: 2px;
-  height: 12px;
-}
-
-.music-eq span {
-  width: 2.5px;
-  height: 4px;
-  border-radius: 2px;
-  background: var(--blue-primary);
-  transition: height 0.2s ease;
-}
-
-.music-player.is-playing .music-eq span:nth-child(1) {
-  animation: eqPulse 0.75s ease-in-out infinite alternate;
-}
-.music-player.is-playing .music-eq span:nth-child(2) {
-  animation: eqPulse 0.55s ease-in-out 0.2s infinite alternate;
-}
-.music-player.is-playing .music-eq span:nth-child(3) {
-  animation: eqPulse 0.85s ease-in-out 0.35s infinite alternate;
-}
-
-@keyframes eqPulse {
-  0% { height: 3px; }
-  100% { height: 12px; }
-}
-
-.music-ext-link {
-  width: 28px;
-  height: 28px;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  color: var(--text-muted);
-  flex-shrink: 0;
-  transition: color 0.2s ease, background-color 0.2s ease;
-}
-
-.music-ext-link:hover {
-  color: var(--blue-primary);
-  background: var(--blue-soft);
-}
-
-.music-ext-link svg {
-  width: 14px;
-  height: 14px;
-}
-
-.yt-audio-host {
-  position: absolute;
   width: 1px;
   height: 1px;
+  bottom: 0;
+  right: 0;
   overflow: hidden;
   opacity: 0;
   pointer-events: none;
-}
-
-@media (max-width: 520px) {
-  .music-player {
-    right: 12px;
-    bottom: 12px;
-    padding: 8px 11px;
-  }
-  .music-artist {
-    max-width: 132px;
-  }
 }
 
 /* ==========================================================================
@@ -2344,14 +2159,6 @@ button {
   .step-node {
     width: 46px;
     height: 46px;
-  }
-  .music-player {
-    left: 12px;
-    right: 12px;
-    justify-content: space-between;
-  }
-  .music-artist {
-    max-width: 140px;
   }
 }
 
