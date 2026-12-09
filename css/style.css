@@ -1879,6 +1879,17 @@ button {
   object-position: center;
 }
 
+.prof-photo-wrap-square {
+  width: 152px;
+  height: 152px;
+  border-color: var(--blue-sky);
+  box-shadow: 0 10px 24px rgba(2, 132, 199, 0.16);
+}
+
+.prof-photo-top {
+  object-position: center 20%;
+}
+
 .prof-qual {
   font-family: var(--font-mono);
   font-size: 0.78rem;
@@ -1994,6 +2005,10 @@ button {
     width: 100%;
     max-width: 280px;
     height: 186px;
+  }
+  .prof-photo-wrap-square {
+    width: 168px;
+    height: 168px;
   }
 }
 
