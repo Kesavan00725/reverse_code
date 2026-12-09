@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" fill="none">
+  <defs>
+    <linearGradient id="indivGrad" x1="25" y1="20" x2="135" y2="140" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0F172A"/>
+      <stop offset="100%" stop-color="#2563EB"/>
+    </linearGradient>
+    <radialGradient id="indivGlow" cx="50%" cy="45%" r="50%">
+      <stop offset="0%" stop-color="#0284C7" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <circle cx="80" cy="76" r="66" fill="url(#indivGlow)"/>
+  <!-- Hexagonal halo -->
+  <polygon points="80,18 130,47 130,105 80,134 30,105 30,47" stroke="#CBD5E1" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <!-- Cup body -->
+  <path d="M50 42H110L103 82C101.2 93.8 91.6 102 80 102C68.4 102 58.8 93.8 57 82L50 42Z" fill="#EFF6FF" stroke="url(#indivGrad)" stroke-width="3"/>
+  <!-- Crown peak -->
+  <path d="M62 42L69 28L80 37L91 28L98 42" stroke="#1D4ED8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Center star -->
+  <path d="M80 54L84.5 63.5L95 65L87.5 72.5L89 83L80 78L71 83L72.5 72.5L65 65L75.5 63.5L80 54Z" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="2.2" stroke-linejoin="round"/>
+  <!-- Stem & pedestal -->
+  <path d="M80 102V120" stroke="url(#indivGrad)" stroke-width="4" stroke-linecap="round"/>
+  <rect x="56" y="120" width="48" height="10" rx="3" fill="#FFFFFF" stroke="url(#indivGrad)" stroke-width="2"/>
+  <rect x="46" y="130" width="68" height="8" rx="3" fill="#0F172A" stroke="#1E3A8A" stroke-width="1.5"/>
+  <!-- Accent nodes -->
+  <circle cx="80" cy="18" r="3" fill="#1D4ED8"/>
+  <circle cx="30" cy="76" r="2.5" fill="#0284C7"/>
+  <circle cx="130" cy="76" r="2.5" fill="#1D4ED8"/>
+</svg>

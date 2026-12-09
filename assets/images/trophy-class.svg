@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" fill="none">
+  <defs>
+    <linearGradient id="classGrad" x1="20" y1="20" x2="140" y2="140" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1D4ED8"/>
+      <stop offset="100%" stop-color="#0284C7"/>
+    </linearGradient>
+    <radialGradient id="classGlow" cx="50%" cy="45%" r="50%">
+      <stop offset="0%" stop-color="#2563EB" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <circle cx="80" cy="76" r="66" fill="url(#classGlow)"/>
+  <circle cx="80" cy="76" r="54" stroke="#CBD5E1" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <!-- Cup body -->
+  <path d="M48 40H112V68C112 86.7777 97.6731 102 80 102C62.3269 102 48 86.7777 48 68V40Z" fill="#EFF6FF" stroke="url(#classGrad)" stroke-width="3"/>
+  <!-- Left & right handles -->
+  <path d="M48 48H36C32.6863 48 30 50.6863 30 54V62C30 69.732 36.268 76 44 76H48" stroke="#1D4ED8" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M112 48H124C127.314 48 130 50.6863 130 54V62C130 69.732 123.732 76 116 76H112" stroke="#0284C7" stroke-width="2.5" stroke-linecap="round"/>
+  <!-- Inner dual emblem (2 representatives) -->
+  <circle cx="69" cy="64" r="6" stroke="#1D4ED8" stroke-width="2.2" fill="#FFFFFF"/>
+  <circle cx="91" cy="64" r="6" stroke="#0284C7" stroke-width="2.2" fill="#FFFFFF"/>
+  <path d="M60 80C60 75.5817 63.5817 72 68 72H70C74.4183 72 78 75.5817 78 80" stroke="#1D4ED8" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M82 80C82 75.5817 85.5817 72 90 72H92C96.4183 72 100 75.5817 100 80" stroke="#0284C7" stroke-width="2.2" stroke-linecap="round"/>
+  <!-- Stem & pedestal -->
+  <path d="M80 102V120" stroke="url(#classGrad)" stroke-width="4" stroke-linecap="round"/>
+  <rect x="54" y="120" width="52" height="10" rx="3" fill="#FFFFFF" stroke="url(#classGrad)" stroke-width="2"/>
+  <rect x="44" y="130" width="72" height="8" rx="3" fill="#0F172A" stroke="#1E3A8A" stroke-width="1.5"/>
+  <!-- Accent nodes -->
+  <circle cx="80" cy="24" r="3" fill="#1D4ED8"/>
+  <circle cx="38" cy="30" r="2.5" fill="#0284C7"/>
+  <circle cx="122" cy="30" r="2.5" fill="#1D4ED8"/>
+</svg>

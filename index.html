@@ -1,0 +1,945 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reverse Coding Championship 2027 | ACM × Coders Club</title>
+  <meta
+    name="description"
+    content="Join the Reverse Coding Championship 2027 organized by ACM and Coders Club. Analyze inputs, decode hidden logic and compete in an exciting 90-minute programming challenge."
+  />
+  <meta name="theme-color" content="#1d4ed8" />
+
+  <!-- Open Graph Metadata -->
+  <meta property="og:title" content="Reverse Coding Championship 2027 | ACM × Coders Club" />
+  <meta
+    property="og:description"
+    content="Join the Reverse Coding Championship 2027 organized by ACM and Coders Club. Analyze inputs, decode hidden logic and compete in an exciting 90-minute programming challenge."
+  />
+  <meta property="og:type" content="website" />
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg" />
+
+  <!-- Google Fonts: Plus Jakarta Sans, Inter, IBM Plex Mono, Dancing Script -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=IBM+Plex+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="css/style.css" />
+
+  <!-- Lucide Icons -->
+  <script defer src="https://unpkg.com/lucide@latest"></script>
+  <!-- Main Script -->
+  <script defer src="js/script.js"></script>
+</head>
+<body>
+  <!-- Skip Link for Keyboard Accessibility -->
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- Ambient Futuristic Background Layers -->
+  <div class="bg-layer" aria-hidden="true">
+    <div class="bg-grid"></div>
+    <div class="bg-orb bg-orb-green"></div>
+    <div class="bg-orb bg-orb-purple"></div>
+    <div class="mouse-glow" id="mouse-glow"></div>
+  </div>
+
+  <!-- =========================================================
+       STICKY NAVIGATION BAR
+       ========================================================= -->
+  <header class="site-header" id="site-header">
+    <div class="container nav-container">
+      <!-- Left: ACM × Coders Club Branding (Replace text badges with <img> logos when supplied) -->
+      <a href="#home" class="brand-group" aria-label="ACM × Coders Club Home">
+        <!-- Placeholder Logo Slot 1: Replace span with <img src="assets/images/acm-logo.png" alt="ACM Logo" /> -->
+        <span class="brand-badge brand-acm">
+          <span class="brand-dot brand-dot-green"></span>
+          <span>ACM</span>
+        </span>
+        <span class="brand-divider" aria-hidden="true">×</span>
+        <!-- Placeholder Logo Slot 2: Replace span with <img src="assets/images/coders-club-logo.png" alt="Coders Club Logo" /> -->
+        <span class="brand-badge brand-coders">
+          <span class="brand-dot brand-dot-purple"></span>
+          <span>CODERS CLUB</span>
+        </span>
+      </a>
+
+      <!-- Center / Right Navigation Links -->
+      <nav class="primary-nav" aria-label="Primary Navigation">
+        <ul class="nav-list">
+          <li><a href="#home" class="nav-link active">Home</a></li>
+          <li><a href="#about" class="nav-link">About</a></li>
+          <li><a href="#format" class="nav-link">Format</a></li>
+          <li><a href="#how-it-works" class="nav-link">How It Works</a></li>
+          <li><a href="#awards" class="nav-link">Awards</a></li>
+          <li><a href="#register" class="nav-link">Register</a></li>
+        </ul>
+      </nav>
+
+      <!-- Right CTA + Mobile Toggle -->
+      <div class="nav-actions">
+        <a
+          href="https://docs.google.com/forms/d/e/1FAIpQLSdPrzowyHLIfMziWDKMoBQfuih9eVC3E44kFu9i4QwgiyixwQ/viewform?usp=publish-editor"
+          class="btn btn-neon btn-sm nav-register-btn"
+          data-register-link
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <span>REGISTER NOW</span>
+        </a>
+
+        <button
+          type="button"
+          class="mobile-menu-toggle"
+          id="mobile-menu-toggle"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+        >
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-menu" id="mobile-menu" hidden>
+      <nav aria-label="Mobile Navigation">
+        <ul class="mobile-nav-list">
+          <li><a href="#home" class="mobile-nav-link">Home</a></li>
+          <li><a href="#about" class="mobile-nav-link">About</a></li>
+          <li><a href="#format" class="mobile-nav-link">Format</a></li>
+          <li><a href="#how-it-works" class="mobile-nav-link">How It Works</a></li>
+          <li><a href="#awards" class="mobile-nav-link">Awards</a></li>
+          <li><a href="#register" class="mobile-nav-link">Register</a></li>
+        </ul>
+        <a
+          href="https://docs.google.com/forms/d/e/1FAIpQLSdPrzowyHLIfMziWDKMoBQfuih9eVC3E44kFu9i4QwgiyixwQ/viewform?usp=publish-editor"
+          class="btn btn-neon btn-full mobile-register-btn"
+          data-register-link
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <span>REGISTER NOW →</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- =========================================================
+         HERO SECTION
+         ========================================================= -->
+    <section class="hero-section" id="home">
+      <!-- Floating Decorative Code Symbols -->
+      <div class="floating-symbols" aria-hidden="true">
+        <span class="float-sym sym-1">{ }</span>
+        <span class="float-sym sym-2">=&gt;</span>
+        <span class="float-sym sym-3">f(x) = ?</span>
+        <span class="float-sym sym-4">0x7F</span>
+        <span class="float-sym sym-5">!=</span>
+        <span class="float-sym sym-6">&lt;/&gt;</span>
+      </div>
+
+      <div class="container hero-grid">
+        <!-- Left Hero Copy -->
+        <div class="hero-content">
+          <div class="hero-eyebrow">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span class="mono-label">ACM × CODERS CLUB · JANUARY 10, 2027</span>
+          </div>
+
+          <h1 class="hero-title">
+            <span class="title-line">REVERSE</span>
+            <span class="title-line title-gradient">CODING</span>
+            <span class="title-line">CHAMPIONSHIP</span>
+          </h1>
+
+          <p class="hero-tagline">
+            "Decode the Logic. Reverse the Pattern. Conquer the Code."
+          </p>
+
+          <p class="hero-subtitle">
+            "Think Beyond Code. Discover the Logic Behind Every Output."
+          </p>
+
+          <!-- Event Metadata Strip -->
+          <div class="hero-meta-grid" aria-label="Event Quick Facts">
+            <div class="hero-meta-item">
+              <i data-lucide="calendar" class="meta-icon" aria-hidden="true"></i>
+              <span>JANUARY 10, 2027</span>
+            </div>
+            <div class="hero-meta-item">
+              <i data-lucide="clock" class="meta-icon" aria-hidden="true"></i>
+              <span>1:00 PM – 2:30 PM</span>
+            </div>
+            <div class="hero-meta-item hero-meta-wide">
+              <i data-lucide="terminal" class="meta-icon" aria-hidden="true"></i>
+              <span>90 MINUTES | OFFLINE | INDIVIDUAL COMPETITION</span>
+            </div>
+          </div>
+
+          <!-- Primary Action Buttons -->
+          <div class="hero-cta-group">
+            <a
+              href="https://docs.google.com/forms/d/e/1FAIpQLSdPrzowyHLIfMziWDKMoBQfuih9eVC3E44kFu9i4QwgiyixwQ/viewform?usp=publish-editor"
+              class="btn btn-neon btn-lg"
+              data-register-link
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span>REGISTER NOW →</span>
+            </a>
+            <a href="#about" class="btn btn-outline btn-lg">
+              <span>EXPLORE EVENT</span>
+              <i data-lucide="arrow-down-right" class="btn-icon" aria-hidden="true"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Hero Visual: Futuristic Reverse-Engineering Terminal -->
+        <div class="hero-visual" aria-label="Interactive decorative reverse coding logic terminal">
+          <div class="signal-lines" aria-hidden="true">
+            <span class="signal-line line-green"></span>
+            <span class="signal-line line-purple"></span>
+          </div>
+
+          <div class="terminal-window">
+            <div class="terminal-header">
+              <div class="terminal-dots" aria-hidden="true">
+                <span class="t-dot t-red"></span>
+                <span class="t-dot t-purple"></span>
+                <span class="t-dot t-green"></span>
+              </div>
+              <span class="terminal-title">blackbox_probe.rc27 — decorative preview</span>
+              <span class="terminal-status">ONLINE</span>
+            </div>
+
+            <div class="terminal-body">
+              <div class="terminal-cmd">
+                <span class="cmd-prompt">$</span>
+                <span class="cmd-text">./probe --target unknown_fn</span>
+              </div>
+
+              <div class="io-panel">
+                <div class="io-row">
+                  <span class="io-label">INPUT:</span>
+                  <span class="io-value io-input" id="demo-input">5, 10, 15</span>
+                </div>
+                <div class="io-connector" aria-hidden="true">
+                  <span class="connector-bar"></span>
+                  <span class="connector-chip">BLACK BOX</span>
+                  <span class="connector-bar"></span>
+                </div>
+                <div class="io-row">
+                  <span class="io-label">OUTPUT:</span>
+                  <span class="io-value io-output" id="demo-output">30</span>
+                </div>
+                <div class="io-row io-row-logic">
+                  <span class="io-label">LOGIC:</span>
+                  <span class="io-value io-logic">
+                    <span id="demo-logic">???</span><span class="typing-cursor" aria-hidden="true">_</span>
+                  </span>
+                </div>
+              </div>
+
+              <div class="code-snippet-box" aria-hidden="true">
+                <div class="snippet-line"><span class="tok-muted">// Observe patterns. Deduce the rule.</span></div>
+                <div class="snippet-line"><span class="tok-purple">function</span> <span class="tok-white">reverseEngineer</span>(sampleInputs) {</div>
+                <div class="snippet-line">&nbsp;&nbsp;<span class="tok-purple">const</span> <span class="tok-green">outputs</span> = probeApp(sampleInputs);</div>
+                <div class="snippet-line">&nbsp;&nbsp;<span class="tok-purple">return</span> inferAlgorithm(sampleInputs, <span class="tok-green">outputs</span>);</div>
+                <div class="snippet-line">}</div>
+              </div>
+
+              <div class="terminal-footer-bar">
+                <span class="mono-chip">MODE: OBSERVE → DEDUCE → SUBMIT</span>
+                <button type="button" class="probe-cycle-btn" id="probe-cycle-btn">
+                  <i data-lucide="refresh-cw" class="probe-icon" aria-hidden="true"></i>
+                  <span>NEXT SAMPLE</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         LIVE COUNTDOWN TIMER SECTION
+         ========================================================= -->
+    <section class="countdown-section" id="countdown" aria-labelledby="countdown-heading">
+      <div class="container">
+        <div class="countdown-card reveal">
+          <div class="countdown-header">
+            <span class="section-tag">EVENT LAUNCH CLOCK</span>
+            <h2 id="countdown-heading" class="countdown-title">
+              JANUARY 10, 2027 · 1:00 PM IST
+            </h2>
+            <p class="countdown-status" id="countdown-status">
+              SYNCHRONIZING WITH COMPETITION START (IST)
+            </p>
+          </div>
+
+          <div class="countdown-grid" role="timer" aria-live="off">
+            <div class="time-unit">
+              <span class="time-value" id="cd-days">00</span>
+              <span class="time-label">DAYS</span>
+            </div>
+            <span class="time-sep" aria-hidden="true">:</span>
+            <div class="time-unit">
+              <span class="time-value" id="cd-hours">00</span>
+              <span class="time-label">HOURS</span>
+            </div>
+            <span class="time-sep" aria-hidden="true">:</span>
+            <div class="time-unit">
+              <span class="time-value" id="cd-minutes">00</span>
+              <span class="time-label">MINUTES</span>
+            </div>
+            <span class="time-sep" aria-hidden="true">:</span>
+            <div class="time-unit">
+              <span class="time-value" id="cd-seconds">00</span>
+              <span class="time-label">SECONDS</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         ABOUT THE EVENT SECTION
+         ========================================================= -->
+    <section class="section" id="about" aria-labelledby="about-heading">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">01 // OVERVIEW</span>
+          <h2 id="about-heading" class="section-title">WHAT IS REVERSE CODING?</h2>
+        </div>
+
+        <div class="about-layout">
+          <div class="about-copy glass-card reveal">
+            <p>
+              The Reverse Coding Championship is a unique programming competition designed to test
+              logical thinking, analytical abilities and problem-solving skills.
+            </p>
+            <p>
+              Unlike conventional coding competitions, participants are provided with sample inputs
+              and corresponding outputs without being given the original programming logic.
+            </p>
+            <p>
+              Participants must experiment with different inputs, observe the generated outputs,
+              identify hidden patterns and reverse-engineer the logic behind each challenge.
+            </p>
+            <p class="about-highlight-p">
+              A custom-built web application will be developed specifically for this competition to
+              help participants explore input-output relationships. Actual programming solutions
+              will be submitted and evaluated through HackerRank.
+            </p>
+          </div>
+
+          <div class="feature-grid">
+            <article class="feature-card glass-card reveal">
+              <div class="icon-box icon-green">
+                <i data-lucide="scan-search" aria-hidden="true"></i>
+              </div>
+              <h3>Pattern Recognition</h3>
+              <p>Spot numerical, structural, and edge-case transformations hidden across input-output pairs.</p>
+            </article>
+
+            <article class="feature-card glass-card reveal">
+              <div class="icon-box icon-purple">
+                <i data-lucide="cpu" aria-hidden="true"></i>
+              </div>
+              <h3>Logical Thinking</h3>
+              <p>Reason backward from observed outputs to reconstruct exact rules without seeing source code.</p>
+            </article>
+
+            <article class="feature-card glass-card reveal">
+              <div class="icon-box icon-green">
+                <i data-lucide="git-branch" aria-hidden="true"></i>
+              </div>
+              <h3>Algorithm Analysis</h3>
+              <p>Test hypotheses with targeted probes and validate boundary conditions before writing code.</p>
+            </article>
+
+            <article class="feature-card glass-card reveal">
+              <div class="icon-box icon-purple">
+                <i data-lucide="code-2" aria-hidden="true"></i>
+              </div>
+              <h3>Problem Solving</h3>
+              <p>Translate deduced mathematical and programmatic patterns into clean, passing HackerRank solutions.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         COMPETITION STATISTICS & DIFFICULTY LEVELS
+         ========================================================= -->
+    <section class="section section-alt" id="format" aria-labelledby="format-heading">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">02 // COMPETITION FORMAT</span>
+          <h2 id="format-heading" class="section-title">BY THE NUMBERS</h2>
+        </div>
+
+        <!-- Four Animated Statistics Cards -->
+        <div class="stats-grid">
+          <article class="stat-card glass-card reveal">
+            <span class="stat-accent" aria-hidden="true"></span>
+            <div class="stat-number" data-count="20">20</div>
+            <div class="stat-label">TOTAL PROBLEMS</div>
+          </article>
+
+          <article class="stat-card glass-card reveal">
+            <span class="stat-accent" aria-hidden="true"></span>
+            <div class="stat-number" data-count="10">10</div>
+            <div class="stat-label">CHALLENGES PER PARTICIPANT</div>
+          </article>
+
+          <article class="stat-card glass-card reveal">
+            <span class="stat-accent" aria-hidden="true"></span>
+            <div class="stat-number" data-count="90">90</div>
+            <div class="stat-label">MINUTES</div>
+          </article>
+
+          <article class="stat-card glass-card reveal">
+            <span class="stat-accent" aria-hidden="true"></span>
+            <div class="stat-number" data-count="3">3</div>
+            <div class="stat-label">DIFFICULTY LEVELS</div>
+          </article>
+        </div>
+
+        <!-- Difficulty Levels -->
+        <div class="subsection-header reveal">
+          <h3 class="subsection-title">DIFFICULTY TIERS</h3>
+        </div>
+
+        <div class="difficulty-grid">
+          <article class="difficulty-card diff-easy glass-card reveal">
+            <div class="diff-top">
+              <span class="diff-badge">LEVEL 01</span>
+              <i data-lucide="zap" class="diff-icon" aria-hidden="true"></i>
+            </div>
+            <h4 class="diff-name">EASY</h4>
+            <p class="diff-desc">Basic logical patterns and programming fundamentals.</p>
+            <div class="diff-bar" aria-hidden="true"><span></span></div>
+          </article>
+
+          <article class="difficulty-card diff-medium glass-card reveal">
+            <div class="diff-top">
+              <span class="diff-badge">LEVEL 02</span>
+              <i data-lucide="layers" class="diff-icon" aria-hidden="true"></i>
+            </div>
+            <h4 class="diff-name">MEDIUM</h4>
+            <p class="diff-desc">Intermediate pattern analysis and algorithmic reasoning.</p>
+            <div class="diff-bar" aria-hidden="true"><span></span></div>
+          </article>
+
+          <article class="difficulty-card diff-hard glass-card reveal">
+            <div class="diff-top">
+              <span class="diff-badge">LEVEL 03</span>
+              <i data-lucide="flame" class="diff-icon" aria-hidden="true"></i>
+            </div>
+            <h4 class="diff-name">HARD</h4>
+            <p class="diff-desc">Complex logical challenges requiring deeper analytical thinking.</p>
+            <div class="diff-bar" aria-hidden="true"><span></span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         HOW THE COMPETITION WORKS (TIMELINE)
+         ========================================================= -->
+    <section class="section" id="how-it-works" aria-labelledby="workflow-heading">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">03 // EXECUTION PIPELINE</span>
+          <h2 id="workflow-heading" class="section-title">HOW THE COMPETITION WORKS</h2>
+        </div>
+
+        <ol class="timeline" aria-label="Competition Workflow Steps">
+          <li class="timeline-step reveal">
+            <div class="step-node">
+              <span class="step-num">01</span>
+              <i data-lucide="clipboard-check" class="step-icon" aria-hidden="true"></i>
+            </div>
+            <div class="step-card glass-card">
+              <span class="step-code">STEP 01</span>
+              <h3>REGISTRATION</h3>
+              <p>Participants register through the official Google Form.</p>
+            </div>
+          </li>
+
+          <li class="timeline-step reveal">
+            <div class="step-node">
+              <span class="step-num">02</span>
+              <i data-lucide="globe" class="step-icon" aria-hidden="true"></i>
+            </div>
+            <div class="step-card glass-card">
+              <span class="step-code">STEP 02</span>
+              <h3>ACCESS THE APPLICATION</h3>
+              <p>Participants receive access to the custom Reverse Coding web application.</p>
+            </div>
+          </li>
+
+          <li class="timeline-step reveal">
+            <div class="step-node">
+              <span class="step-num">03</span>
+              <i data-lucide="flask-conical" class="step-icon" aria-hidden="true"></i>
+            </div>
+            <div class="step-card glass-card">
+              <span class="step-code">STEP 03</span>
+              <h3>EXPLORE INPUTS</h3>
+              <p>Experiment with different inputs and observe their corresponding outputs.</p>
+            </div>
+          </li>
+
+          <li class="timeline-step reveal">
+            <div class="step-node">
+              <span class="step-num">04</span>
+              <i data-lucide="lightbulb" class="step-icon" aria-hidden="true"></i>
+            </div>
+            <div class="step-card glass-card">
+              <span class="step-code">STEP 04</span>
+              <h3>IDENTIFY THE LOGIC</h3>
+              <p>Analyze patterns and discover the hidden programming logic.</p>
+            </div>
+          </li>
+
+          <li class="timeline-step reveal">
+            <div class="step-node">
+              <span class="step-num">05</span>
+              <i data-lucide="terminal-square" class="step-icon" aria-hidden="true"></i>
+            </div>
+            <div class="step-card glass-card">
+              <span class="step-code">STEP 05</span>
+              <h3>SOLVE THE CHALLENGES</h3>
+              <p>Develop solutions for the assigned problems.</p>
+            </div>
+          </li>
+
+          <li class="timeline-step reveal">
+            <div class="step-node">
+              <span class="step-num">06</span>
+              <i data-lucide="upload-cloud" class="step-icon" aria-hidden="true"></i>
+            </div>
+            <div class="step-card glass-card">
+              <span class="step-code">STEP 06</span>
+              <h3>HACKERRANK SUBMISSION</h3>
+              <p>Submit the solutions through HackerRank for evaluation.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         PARTICIPATION & ELIGIBILITY
+         ========================================================= -->
+    <section class="section section-alt" id="eligibility" aria-labelledby="eligibility-heading">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">04 // ELIGIBILITY</span>
+          <h2 id="eligibility-heading" class="section-title">WHO CAN PARTICIPATE?</h2>
+        </div>
+
+        <div class="year-cards-grid">
+          <article class="year-card glass-card reveal">
+            <span class="year-index">YEAR // 02</span>
+            <h3>SECOND YEAR</h3>
+            <p class="year-sub">Eligible to nominate two class representatives</p>
+          </article>
+
+          <article class="year-card glass-card reveal">
+            <span class="year-index">YEAR // 03</span>
+            <h3>THIRD YEAR</h3>
+            <p class="year-sub">Eligible to nominate two class representatives</p>
+          </article>
+
+          <article class="year-card glass-card reveal">
+            <span class="year-index">YEAR // 04</span>
+            <h3>FOURTH YEAR</h3>
+            <p class="year-sub">Eligible to nominate two class representatives</p>
+          </article>
+        </div>
+
+        <div class="eligibility-details glass-card reveal">
+          <ul class="rules-list">
+            <li>
+              <i data-lucide="check-circle-2" class="rule-icon" aria-hidden="true"></i>
+              <span>Students from Second, Third and Fourth Year are eligible.</span>
+            </li>
+            <li>
+              <i data-lucide="check-circle-2" class="rule-icon" aria-hidden="true"></i>
+              <span>Each eligible class or section can nominate two representatives.</span>
+            </li>
+            <li>
+              <i data-lucide="check-circle-2" class="rule-icon" aria-hidden="true"></i>
+              <span>Both representatives participate individually.</span>
+            </li>
+            <li>
+              <i data-lucide="check-circle-2" class="rule-icon" aria-hidden="true"></i>
+              <span>Every participant solves their own assigned challenges.</span>
+            </li>
+            <li>
+              <i data-lucide="check-circle-2" class="rule-icon" aria-hidden="true"></i>
+              <span>Individual scores contribute to class-level performance.</span>
+            </li>
+          </ul>
+
+          <div class="motto-banner">
+            <span>"COMPETE INDIVIDUALLY. REPRESENT YOUR CLASS. WIN TOGETHER."</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         AWARDS & RECOGNITION
+         ========================================================= -->
+    <section class="section" id="awards" aria-labelledby="awards-heading">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">05 // RECOGNITION</span>
+          <h2 id="awards-heading" class="section-title">THE CHAMPIONSHIP AWARDS</h2>
+        </div>
+
+        <div class="awards-grid">
+          <!-- Award 01 -->
+          <article class="award-card award-class glass-card reveal">
+            <div class="award-visual">
+              <img
+                src="assets/images/trophy-class.svg"
+                alt="Best Performing Class Trophy Illustration"
+                width="140"
+                height="140"
+                loading="lazy"
+              />
+            </div>
+            <div class="award-body">
+              <span class="award-tag">AWARD 01</span>
+              <h3>BEST PERFORMING CLASS</h3>
+              <p>
+                The combined scores of both representatives from each class will determine the
+                overall class performance.
+              </p>
+              <p>
+                The class achieving the highest combined performance percentage will receive the
+                Best Performing Class Award.
+              </p>
+
+              <div class="formula-box">
+                <span class="formula-label">CLASS PERFORMANCE PERCENTAGE =</span>
+                <code class="formula-code">
+                  (Combined Score of Both Representatives / Combined Maximum Score) × 100
+                </code>
+              </div>
+            </div>
+          </article>
+
+          <!-- Award 02 -->
+          <article class="award-card award-individual glass-card reveal">
+            <div class="award-visual">
+              <img
+                src="assets/images/trophy-individual.svg"
+                alt="Individual Champion Trophy Illustration"
+                width="140"
+                height="140"
+                loading="lazy"
+              />
+            </div>
+            <div class="award-body">
+              <span class="award-tag">AWARD 02</span>
+              <h3>INDIVIDUAL CHAMPION</h3>
+              <p>
+                The participant who achieves the highest individual score across all participating
+                classes will be recognized as the Individual Champion.
+              </p>
+              <div class="award-badge-strip">
+                <i data-lucide="award" aria-hidden="true"></i>
+                <span>TOP INDIVIDUAL PERFORMER ACROSS ALL CLASSES</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         REGISTRATION SECTION (GOOGLE FORMS ONLY)
+         ========================================================= -->
+    <section class="section register-section" id="register" aria-labelledby="register-heading">
+      <div class="container">
+        <div class="register-box reveal">
+          <div class="register-glow" aria-hidden="true"></div>
+          <span class="section-tag">06 // OFFICIAL REGISTRATION</span>
+          <h2 id="register-heading" class="register-title">READY TO REVERSE THE CODE?</h2>
+          <p class="register-desc">
+            "Think logically. Decode hidden patterns. Challenge yourself. Prove your programming
+            skills."
+          </p>
+
+          <div class="register-meta-pills">
+            <div class="reg-pill">
+              <i data-lucide="calendar" aria-hidden="true"></i>
+              <span>January 10, 2027</span>
+            </div>
+            <div class="reg-pill">
+              <i data-lucide="clock" aria-hidden="true"></i>
+              <span>1:00 PM – 2:30 PM</span>
+            </div>
+            <div class="reg-pill">
+              <i data-lucide="map-pin" aria-hidden="true"></i>
+              <span>Offline competition</span>
+            </div>
+            <div class="reg-pill">
+              <i data-lucide="users" aria-hidden="true"></i>
+              <span>Eligible students: Second, Third and Fourth Year</span>
+            </div>
+          </div>
+
+          <div class="register-cta-wrap">
+            <a
+              href="https://docs.google.com/forms/d/e/1FAIpQLSdPrzowyHLIfMziWDKMoBQfuih9eVC3E44kFu9i4QwgiyixwQ/viewform?usp=publish-editor"
+              class="btn btn-neon btn-xl register-main-btn"
+              data-register-link
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span>REGISTER NOW →</span>
+            </a>
+            <p class="register-note">
+              Registration is handled exclusively via the official Google Form (opens in a new tab).
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         ORGANIZING COMMITTEE
+         ========================================================= -->
+    <section class="section section-alt" id="team" aria-labelledby="team-heading">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">07 // ORGANIZING COMMITTEE</span>
+          <h2 id="team-heading" class="section-title">MEET THE STUDENT ORGANIZING TEAM</h2>
+        </div>
+
+        <div class="team-grid">
+          <article class="team-card glass-card reveal">
+            <div class="avatar-ring avatar-green" aria-hidden="true"><span>KI</span></div>
+            <h3 class="member-name">Kishore</h3>
+          </article>
+
+          <article class="team-card glass-card reveal">
+            <div class="avatar-ring avatar-purple" aria-hidden="true"><span>MI</span></div>
+            <h3 class="member-name">Mithul</h3>
+          </article>
+
+          <article class="team-card glass-card reveal">
+            <div class="avatar-ring avatar-green" aria-hidden="true"><span>KE</span></div>
+            <h3 class="member-name">Kesavan</h3>
+          </article>
+
+          <article class="team-card glass-card reveal">
+            <div class="avatar-ring avatar-purple" aria-hidden="true"><span>VA</span></div>
+            <h3 class="member-name">Varnika</h3>
+          </article>
+
+          <article class="team-card glass-card reveal">
+            <div class="avatar-ring avatar-green" aria-hidden="true"><span>RA</span></div>
+            <h3 class="member-name">Rahul</h3>
+          </article>
+
+          <article class="team-card glass-card reveal">
+            <div class="avatar-ring avatar-purple" aria-hidden="true"><span>HA</span></div>
+            <h3 class="member-name">Harsheni</h3>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         EVENT INFORMATION SECTION
+         ========================================================= -->
+    <section class="section" id="event-info" aria-labelledby="info-heading">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">08 // OFFICIAL BRIEFING</span>
+          <h2 id="info-heading" class="section-title">EVENT INFORMATION</h2>
+        </div>
+
+        <div class="info-card glass-card reveal">
+          <dl class="info-grid">
+            <div class="info-item">
+              <dt>EVENT NAME</dt>
+              <dd>Reverse Coding Championship</dd>
+            </div>
+            <div class="info-item">
+              <dt>ORGANIZED BY</dt>
+              <dd>ACM and Coders Club</dd>
+            </div>
+            <div class="info-item">
+              <dt>EVENT IN-CHARGE</dt>
+              <dd>Akhil Narayanan (Sir)</dd>
+            </div>
+            <div class="info-item">
+              <dt>HEAD OF DEPARTMENT</dt>
+              <dd>Dr. Murugeshwari – HOD, CSE</dd>
+            </div>
+            <div class="info-item">
+              <dt>DATE</dt>
+              <dd>January 10, 2027</dd>
+            </div>
+            <div class="info-item">
+              <dt>TIME</dt>
+              <dd>1:00 PM – 2:30 PM</dd>
+            </div>
+            <div class="info-item">
+              <dt>DURATION</dt>
+              <dd>90 Minutes</dd>
+            </div>
+            <div class="info-item">
+              <dt>MODE</dt>
+              <dd>Offline</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       FOOTER
+       ========================================================= -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <p class="footer-clubs">ACM × CODERS CLUB</p>
+          <h2 class="footer-title">REVERSE CODING CHAMPIONSHIP 2027</h2>
+          <p class="footer-tagline">
+            "Decode the Logic. Reverse the Pattern. Conquer the Code."
+          </p>
+          <p class="footer-org">Event organized by ACM and Coders Club.</p>
+        </div>
+
+        <nav class="footer-nav" aria-label="Footer Quick Navigation">
+          <h3 class="footer-heading">QUICK NAVIGATION</h3>
+          <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#format">Competition Format</a></li>
+            <li><a href="#awards">Awards</a></li>
+            <li><a href="#register">Registration</a></li>
+          </ul>
+        </nav>
+
+        <div class="footer-team">
+          <h3 class="footer-heading">STUDENT ORGANIZING COMMITTEE</h3>
+          <p class="footer-committee-list">
+            Kishore, Mithul, Kesavan, Varnika, Rahul and Harsheni.
+          </p>
+
+          <div class="footer-contact">
+            <h3 class="footer-heading">CONTACT FOR QUERIES</h3>
+            <p class="footer-contact-name">Kesavan</p>
+            <a
+              href="https://wa.me/916374270273"
+              class="footer-phone-link"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Connect with Kesavan on WhatsApp at 6374270273"
+            >
+              <i data-lucide="message-circle" aria-hidden="true"></i>
+              <span>WhatsApp: 6374270273</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© 2027 ACM × Coders Club. All Rights Reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       FLOATING BACKGROUND MUSIC PLAYER ("Try" — Jakey Krumm)
+       50% Volume · Loop Enabled · Auto-plays on load / first interaction
+       ========================================================= -->
+  <aside class="music-player" id="music-player" aria-label="Background music player">
+    <button
+      type="button"
+      class="music-btn music-toggle"
+      id="music-toggle-btn"
+      aria-label="Play background song Try by Jakey Krumm"
+      aria-pressed="false"
+    >
+      <svg class="icon-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M8 5.14v14l11-7-11-7z" />
+      </svg>
+      <svg class="icon-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M6 5h4v14H6zm8 0h4v14h-4z" />
+      </svg>
+    </button>
+
+    <div class="music-meta">
+      <div class="music-title-row">
+        <span class="music-eq" aria-hidden="true">
+          <span></span><span></span><span></span>
+        </span>
+        <span class="music-title">Try</span>
+        <span class="music-vol-badge">50% · LOOP</span>
+      </div>
+      <span class="music-artist" id="music-status">Jakey Krumm · Starting...</span>
+    </div>
+
+    <button
+      type="button"
+      class="music-btn music-mute"
+      id="music-mute-btn"
+      aria-label="Mute background music"
+      aria-pressed="false"
+    >
+      <svg class="icon-vol-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+        <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+      </svg>
+      <svg class="icon-vol-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+        <line x1="23" y1="9" x2="17" y2="15" />
+        <line x1="17" y1="9" x2="23" y2="15" />
+      </svg>
+    </button>
+
+    <a
+      href="https://music.youtube.com/watch?v=tgt1CT4GqNw&si=DJUJV1sLr2WUrlF-&drli=1"
+      class="music-ext-link"
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Open Try by Jakey Krumm on YouTube Music"
+      title="Open on YouTube Music"
+    >
+      <i data-lucide="external-link" aria-hidden="true"></i>
+    </a>
+
+    <!-- Local MP3 slot (plays on both file:// and HTTP) + hidden YouTube fallback -->
+    <audio id="bg-audio" autoplay loop preload="auto">
+      <source src="assets/audio/try-jakey-krumm.mp3" type="audio/mpeg" />
+    </audio>
+    <div class="yt-audio-host" aria-hidden="true">
+      <div id="yt-audio-player"></div>
+    </div>
+  </aside>
+</body>
+</html>
