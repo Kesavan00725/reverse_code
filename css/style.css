@@ -2005,12 +2005,18 @@ button {
   border-top: 1px solid #1e293b;
 }
 
+.footer-contact-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
 .footer-contact-name {
   font-family: var(--font-display);
   font-size: 1rem;
   font-weight: 700;
   color: #ffffff;
-  margin-bottom: 8px;
+  margin-bottom: 6px;
 }
 
 .footer-phone-link {
