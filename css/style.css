@@ -61,6 +61,7 @@ html {
   background-color: var(--bg-primary);
   color: var(--text-primary);
   font-size: 16px;
+  overflow-x: clip;
 }
 
 body {
@@ -68,7 +69,7 @@ body {
   background-color: var(--bg-primary);
   color: var(--text-primary);
   line-height: 1.65;
-  overflow-x: hidden;
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -560,6 +561,14 @@ button {
   align-items: center;
 }
 
+.hero-grid > *,
+.about-layout > *,
+.awards-grid > *,
+.timeline-step,
+.step-card {
+  min-width: 0;
+}
+
 @media (min-width: 1024px) {
   .hero-grid {
     grid-template-columns: 1.12fr 0.88fr;
@@ -603,10 +612,11 @@ button {
 .hero-title {
   font-family: var(--font-display);
   font-weight: 800;
-  font-size: clamp(2.55rem, 6.2vw, 4.75rem);
-  line-height: 1.02;
+  font-size: clamp(1.88rem, 7.2vw, 4.75rem);
+  line-height: 1.04;
   letter-spacing: -0.035em;
   color: var(--navy);
+  overflow-wrap: break-word;
   margin-bottom: 22px;
 }
 
@@ -1910,7 +1920,7 @@ button {
   background: var(--navy);
   color: #f8fafc;
   border-top: 1px solid #1e293b;
-  padding: 60px 0 28px;
+  padding: 60px 0 88px;
 }
 
 .footer-grid {
@@ -2233,6 +2243,115 @@ button {
   }
   .music-artist {
     max-width: 132px;
+  }
+}
+
+/* ==========================================================================
+   RESPONSIVE HARDENING ACROSS ALL VIEWPORTS
+   ========================================================================== */
+@media (max-width: 1199px) and (min-width: 1024px) {
+  .timeline {
+    gap: 12px;
+  }
+  .step-card {
+    padding: 16px 12px;
+  }
+  .step-card h3 {
+    font-size: 0.86rem;
+    overflow-wrap: break-word;
+  }
+}
+
+@media (max-width: 991px) {
+  .hero-section {
+    min-height: auto;
+    padding: calc(var(--nav-height) + 28px) 0 56px;
+  }
+}
+
+@media (max-width: 768px) {
+  .floating-symbols,
+  .signal-lines {
+    display: none;
+  }
+  .section {
+    padding: 60px 0;
+  }
+  .section-header {
+    margin-bottom: 32px;
+  }
+  .register-box {
+    padding: 42px 24px;
+  }
+}
+
+@media (max-width: 480px) {
+  :root {
+    --nav-height: 68px;
+  }
+  .container {
+    padding: 0 16px;
+  }
+  .brand-group {
+    gap: 6px;
+  }
+  .brand-badge {
+    padding: 5px 8px;
+    font-size: 0.72rem;
+    gap: 5px;
+  }
+  .hero-eyebrow {
+    padding: 6px 11px;
+    margin-bottom: 18px;
+  }
+  .mono-label {
+    font-size: 0.68rem;
+  }
+  .hero-meta-item {
+    width: 100%;
+    font-size: 0.74rem;
+  }
+  .terminal-header {
+    padding: 11px 14px;
+  }
+  .terminal-body {
+    padding: 15px;
+  }
+  .io-row {
+    flex-wrap: wrap;
+    font-size: 0.84rem;
+  }
+  .countdown-card,
+  .about-copy,
+  .eligibility-details,
+  .award-card,
+  .info-card {
+    padding: 22px 18px;
+  }
+  .register-box {
+    padding: 36px 18px;
+  }
+  .reg-pill {
+    font-size: 0.72rem;
+    padding: 8px 12px;
+  }
+  .timeline {
+    padding-left: 6px;
+  }
+  .timeline::before {
+    left: 32px;
+  }
+  .step-node {
+    width: 46px;
+    height: 46px;
+  }
+  .music-player {
+    left: 12px;
+    right: 12px;
+    justify-content: space-between;
+  }
+  .music-artist {
+    max-width: 140px;
   }
 }
 
