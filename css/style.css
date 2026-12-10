@@ -1189,17 +1189,11 @@ button {
    ========================================================================== */
 .stats-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 20px;
 }
 
-@media (max-width: 960px) {
-  .stats-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-@media (max-width: 520px) {
+@media (max-width: 768px) {
   .stats-grid {
     grid-template-columns: 1fr;
   }
@@ -1245,11 +1239,11 @@ button {
 
 .difficulty-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(2, 1fr);
   gap: 22px;
 }
 
-@media (max-width: 900px) {
+@media (max-width: 768px) {
   .difficulty-grid {
     grid-template-columns: 1fr;
   }
@@ -1339,18 +1333,116 @@ button {
   background: var(--blue-primary);
 }
 
-/* Hard — Deep Championship Navy */
-.diff-hard .diff-badge {
-  color: var(--blue-deep);
-  background: #e0e7ff;
+/* ==========================================================================
+   SYLLABUS SCOPE NOTICE CARD
+   ========================================================================== */
+.syllabus-card {
+  margin-top: 28px;
+  padding: 30px;
+  border-top: 3px solid var(--blue-primary);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
 }
-.diff-hard .diff-icon,
-.diff-hard .diff-name {
+
+.syllabus-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.syllabus-header .section-tag {
+  margin-bottom: 2px;
+}
+
+.syllabus-title {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 800;
+  color: var(--navy);
+}
+
+.syllabus-lead {
+  font-size: 0.98rem;
+  color: var(--text-secondary);
+  line-height: 1.7;
+}
+
+.syllabus-lead strong {
+  color: var(--navy);
+}
+
+.syllabus-scope-box {
+  padding: 20px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+}
+
+.syllabus-excluded-label {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--blue-deep);
+  margin-bottom: 14px;
+}
+
+.syllabus-excluded-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.syllabus-excluded-list li {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: #ffffff;
+  border: 1px solid var(--border-strong);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--navy);
+}
+
+.syllabus-excluded-list svg {
+  width: 14px;
+  height: 14px;
+  color: var(--blue-sky);
+  flex-shrink: 0;
+}
+
+.syllabus-tip {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 14px 16px;
+  border-radius: var(--radius-sm);
+  background: var(--blue-soft);
+  border: 1px solid #bfdbfe;
+  font-size: 0.92rem;
+  font-weight: 500;
   color: var(--blue-deep);
 }
-.diff-hard .diff-bar span {
-  width: 100%;
-  background: linear-gradient(90deg, var(--blue-primary), var(--navy));
+
+.syllabus-tip svg {
+  width: 18px;
+  height: 18px;
+  color: var(--blue-primary);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+@media (max-width: 480px) {
+  .syllabus-card {
+    padding: 22px 18px;
+  }
+  .syllabus-scope-box {
+    padding: 16px;
+  }
 }
 
 /* ==========================================================================
