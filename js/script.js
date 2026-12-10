@@ -1,14 +1,7 @@
 /* ==========================================================================
    REVERSE CODING CHAMPIONSHIP 2027 — ACM × CODERS CLUB
-   Configurable Registration URL + Interactive Frontend Logic
+   Interactive Frontend Logic
    ========================================================================== */
-
-/**
- * Official Google Form URL for participant registration.
- * All "REGISTER NOW" buttons across the site read from this single variable.
- */
-const GOOGLE_FORM_URL =
-  'https://docs.google.com/forms/d/e/1FAIpQLSdPrzowyHLIfMziWDKMoBQfuih9eVC3E44kFu9i4QwgiyixwQ/viewform?usp=publish-editor';
 
 /**
  * Competition timestamps in IST (+05:30).
@@ -33,7 +26,6 @@ document.addEventListener('DOMContentLoaded', () => {
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   initLucideIcons();
-  initRegisterLinks();
   initStickyHeaderAndNav();
   initMobileMenu();
   initCountdownTimer();
@@ -52,18 +44,6 @@ function initLucideIcons() {
   if (window.lucide && typeof window.lucide.createIcons === 'function') {
     window.lucide.createIcons();
   }
-}
-
-/**
- * Bind GOOGLE_FORM_URL to every registration button on the page.
- */
-function initRegisterLinks() {
-  const registerButtons = document.querySelectorAll('[data-register-link]');
-  registerButtons.forEach((btn) => {
-    btn.setAttribute('href', GOOGLE_FORM_URL);
-    btn.setAttribute('target', '_blank');
-    btn.setAttribute('rel', 'noopener noreferrer');
-  });
 }
 
 /**

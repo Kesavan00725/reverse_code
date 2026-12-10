@@ -1868,22 +1868,89 @@ button {
   gap: 14px;
 }
 
-.register-main-btn {
-  background-color: #ffffff;
-  color: var(--blue-primary);
-  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.28);
+.register-coordinator-heading {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  padding: 9px 18px;
+  border-radius: 999px;
 }
 
-.register-main-btn:hover {
-  background-color: #eff6ff;
-  color: var(--blue-hover);
-  box-shadow: 0 14px 34px rgba(15, 23, 42, 0.36);
+.register-coordinators {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(230px, 1fr));
+  gap: 16px;
+  width: 100%;
+  max-width: 580px;
+  margin-top: 6px;
 }
 
-@media (max-width: 540px) {
-  .register-main-btn {
-    width: 100%;
+@media (max-width: 580px) {
+  .register-coordinators {
+    grid-template-columns: 1fr;
   }
+}
+
+.reg-coordinator-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 15px 18px;
+  border-radius: var(--radius-md);
+  background: #ffffff;
+  color: var(--navy);
+  text-align: left;
+  box-shadow: 0 10px 26px rgba(15, 23, 42, 0.22);
+  transition: transform var(--transition), box-shadow var(--transition), background-color var(--transition);
+}
+
+.reg-coordinator-card:hover {
+  background: #eff6ff;
+  transform: translateY(-3px);
+  box-shadow: 0 14px 32px rgba(15, 23, 42, 0.3);
+}
+
+.reg-coord-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  background: var(--blue-soft);
+  border: 1px solid #bfdbfe;
+  color: var(--blue-primary);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.reg-coord-icon svg {
+  width: 20px;
+  height: 20px;
+}
+
+.reg-coord-info {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.reg-coord-name {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--navy);
+  line-height: 1.2;
+}
+
+.reg-coord-num {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--blue-primary);
+  margin-top: 2px;
 }
 
 .register-note {
